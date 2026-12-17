@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Career numbers worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#0f1117);--card:light-dark(#fff,#181b24);--ink:light-dark(#141824,#eef0f6);--mute:light-dark(#667085,#9aa3b5);--line:light-dark(#dfe2e8,#2c3140);--fline:light-dark(#b9bfcb,#5a6276);--accent:light-dark(#4f46e5,#8b85ff);--soft:light-dark(#eef0ff,#23254a);--field:light-dark(#f9fafc,#262a38);--ok:light-dark(#0f9f6e,#3fd19b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:880px;margin:0 auto}
+.kicker{color:var(--mute);font-weight:500;font-size:15px;margin:0 0 6px}
+h1{font-size:clamp(34px,5.5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.02em;color:var(--accent)}
+h2{font-size:18px;margin:0 0 8px;font-weight:700}
+p{margin:0 0 10px;max-width:66ch}
+.lede{font-size:17px;color:var(--mute)}
+.note{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:20px}
+.note svg{flex:none;color:var(--accent);margin-top:2px}
+.note p{margin:0 0 4px;font-size:15px}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+.meter{flex:1 1 200px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);width:0;border-radius:99px;transition:width .3s}
+#count{font-weight:600;font-size:15px}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:720px){form{grid-template-columns:minmax(0,1fr)}}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgb(16 24 40 / .04)}
+.item.wide{grid-column:1/-1}
+.item.done{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.head{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:700;font-size:14px;display:grid;place-items:center}
+.item.done .num{background:var(--accent);color:#fff}
+.q{font-weight:600;display:block;line-height:1.35}
+.flds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.flds.one{grid-template-columns:minmax(0,1fr)}
+@media(max-width:420px){.flds{grid-template-columns:minmax(0,1fr)}}
+.fld{display:flex;flex-direction:column;justify-content:flex-end}
+.calc{font-size:14px;font-weight:600;color:var(--accent)}
+.calc:empty{display:none}
+.star{color:var(--accent);font-size:13px;font-weight:600;margin-left:6px;white-space:nowrap}
+.why{color:var(--mute);font-size:14px;margin-top:2px}
+.where{display:flex;gap:6px;align-items:flex-start;font-size:13px;color:var(--mute)}
+.where svg{flex:none;margin-top:2px}
+.tips .sites{grid-column:1/-1}.sites ul{margin:8px 0 0;padding-left:20px}.sites li{margin:4px 0}.sites .src{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.lbl{font-size:13px;font-weight:600;color:var(--ink);display:block;margin-bottom:4px}
+.ans{font-size:13px;font-weight:600;color:var(--accent);margin:4px 0 -4px}
+.box{position:relative}
+.box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.box.ic input{padding-left:38px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--fline);border-radius:10px;padding:10px 12px;min-height:46px;transition:border-color .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--mute) 75%,transparent)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+textarea{min-height:84px;resize:vertical}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23667085' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:38px}
+.scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.scores input{text-align:center;padding-inline:6px}
+.nf{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);min-height:44px;cursor:pointer;margin-top:auto;align-self:flex-start}
+.nf input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;font-weight:600;font-size:15px;min-height:46px;padding:10px 20px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+button.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+button:hover{filter:brightness(1.06)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;align-items:center}
+#msg{color:var(--ok);font-weight:600;font-size:15px}
+#msg.warn{color:var(--accent)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font:14px/1.55 ui-monospace,Menlo,monospace;overflow-x:auto;margin-top:16px}
+.confirm{display:none;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.confirm.on{display:flex}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:720px){.tips{grid-template-columns:minmax(0,1fr)}}
+.tips div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:15px}
+.usage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:16px}
+.usage[hidden]{display:none}
+.usage ul{margin:0 0 12px;padding-left:20px}
+.usage li{margin-bottom:4px}
+a{color:var(--accent);font-weight:600}
+.actions,.confirm.on{display:none}
+html.js .actions{display:flex}
+html.js .confirm.on{display:flex}
+html.js .nojs{display:none}
+.nojs{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:24px;font-size:15px}
+footer{color:var(--mute);font-size:13px}
+footer p{max-width:none}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p class="kicker">Career planning worksheet</p>
+    <h1>Before we meet: your numbers</h1>
+    <p class="lede">Look up these items in your own records and type what you find in the boxes under “Your answer.” It takes about 20 minutes. If you can't find something, tick "Couldn't find it". That's useful to know too. Questions marked <span class="star" style="margin-left:0">★ Key</span> matter most. If you're short on time, find those first.</p>
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <div>
+        <p><strong>Your answers stay on this device.</strong> Nothing is sent anywhere. When you're done, use Copy summary and paste it into a text or email.</p>
+        <p>Never type your Social Security number, DoD ID number or passwords here, and don't send screenshots of your records.</p>
+        <p style="margin:0">Wondering what these numbers are for? See <a href="#usage" id="howlink">How your numbers are used</a> at the bottom.</p>
+      </div>
+    </div>
+    <div class="bar"><div class="meter" aria-hidden="true"><i id="fill"></i></div><span id="count">0 of 9 questions answered (notes are optional)</span></div>
+  </div>
+</header>
+
+<main class="band" style="padding-top:0">
+  <div class="wrap">
+    <form id="f" autocomplete="off" novalidate><div class="item" id="row-scores"><div class="head"><span class="num" aria-hidden="true">1</span><div><div class="q">ASVAB line scores<span class="star">★ Key</span></div><div class="why">Decides which jobs you can switch into. GT is usually the key one.</div></div></div><div class="where"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Where to look: <a href="https://www.mol.usmc.mil" target="_blank" rel="noopener noreferrer">Marine Online (MOL)</a>, basic record</span></div><div class="ans">Your answer</div><div class="flds one"><div class="scores"><div><label class="lbl" for="scores-gt">GT</label><input type="number" inputmode="numeric" min="0" max="200" placeholder="–" id="scores-gt" data-k="scores.GT"></div><div><label class="lbl" for="scores-el">EL</label><input type="number" inputmode="numeric" min="0" max="200" placeholder="–" id="scores-el" data-k="scores.EL"></div><div><label class="lbl" for="scores-mm">MM</label><input type="number" inputmode="numeric" min="0" max="200" placeholder="–" id="scores-mm" data-k="scores.MM"></div><div><label class="lbl" for="scores-cl">CL</label><input type="number" inputmode="numeric" min="0" max="200" placeholder="–" id="scores-cl" data-k="scores.CL"></div></div></div><label class="nf"><input type="checkbox" id="nf-scores" data-nf="scores">Couldn’t find it</label></div><div class="item" id="row-eas"><div class="head"><span class="num" aria-hidden="true">2</span><div><div class="q">Contract end date<span class="star">★ Key</span></div><div class="why">Sets the timeline for the whole plan.</div></div></div><div class="where"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Where to look: <a href="https://www.mol.usmc.mil" target="_blank" rel="noopener noreferrer">MOL</a></span></div><div class="ans">Your answer</div><div class="flds one"><div class="fld"><label class="lbl" for="f-eas">End of current contract (EAS)</label><input type="date" id="f-eas" data-k="eas"></div></div><div class="calc" id="calc-eas"></div><label class="nf"><input type="checkbox" id="nf-eas" data-nf="eas">Couldn’t find it</label></div><div class="item" id="row-service"><div class="head"><span class="num" aria-hidden="true">3</span><div><div class="q">Service dates<span class="star">★ Key</span></div><div class="why">Exact dates give a true count of years served and time in rank. The page does the math.</div></div></div><div class="where"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Where to look: Service start: the pay entry base date (PEBD) on your <a href="https://mypay.dfas.mil" target="_blank" rel="noopener noreferrer">myPay</a> pay statement, or your enlistment date. Date of rank: <a href="https://www.mol.usmc.mil" target="_blank" rel="noopener noreferrer">MOL</a></span></div><div class="ans">Your answer</div><div class="flds"><div class="fld"><label class="lbl" for="f-pebd">Service start date</label><input type="date" id="f-pebd" data-k="pebd"></div><div class="fld"><label class="lbl" for="f-dor">Date of current rank</label><input type="date" id="f-dor" data-k="dor"></div></div><div class="calc" id="calc-service"></div><label class="nf"><input type="checkbox" id="nf-service" data-nf="service">Couldn’t find it</label></div><div class="item" id="row-rank"><div class="head"><span class="num" aria-hidden="true">4</span><div><div class="q">Current rank and job</div><div class="why">The starting point for every path.</div></div></div><div class="where"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Where to look: <a href="https://www.mol.usmc.mil" target="_blank" rel="noopener noreferrer">MOL</a></span></div><div class="ans">Your answer</div><div class="flds"><div class="fld"><label class="lbl" for="f-rank">Rank</label><select id="f-rank" data-k="rank"><option value="">Choose one</option><option value="Pvt (E-1)">Pvt (E-1)</option><option value="PFC (E-2)">PFC (E-2)</option><option value="LCpl (E-3)">LCpl (E-3)</option><option value="Cpl (E-4)">Cpl (E-4)</option><option value="Sgt (E-5)">Sgt (E-5)</option><option value="SSgt (E-6)">SSgt (E-6)</option><option value="GySgt (E-7)">GySgt (E-7)</option><option value="MSgt / 1stSgt (E-8)">MSgt / 1stSgt (E-8)</option><option value="MGySgt / SgtMaj (E-9)">MGySgt / SgtMaj (E-9)</option></select></div><div class="fld"><label class="lbl" for="f-mos">Job (MOS)</label><div class="box ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input type="text" id="f-mos" data-k="mos" placeholder="e.g. 0911"></div></div></div><label class="nf"><input type="checkbox" id="nf-rank" data-nf="rank">Couldn’t find it</label></div><div class="item" id="row-promo"><div class="head"><span class="num" aria-hidden="true">5</span><div><div class="q">Promotion standing</div><div class="why">Shows where you stand against the cutoff. Fill in whichever applies to you.</div></div></div><div class="where"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Where to look: <a href="https://www.mol.usmc.mil" target="_blank" rel="noopener noreferrer">MOL</a> shows a score, but the official one is in MCTFS: confirm it with your admin section or career planner</span></div><div class="ans">Your answer</div><div class="flds"><div class="fld"><label class="lbl" for="f-jepes">JEPES score (promotion to Cpl or Sgt)</label><div class="box ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><input type="text" inputmode="numeric" id="f-jepes" data-k="jepes" placeholder="Score"></div></div><div class="fld"><label class="lbl" for="f-board">Board eligibility (promotion to SSgt and above)</label><div class="box"><input type="text" id="f-board" data-k="board" placeholder="e.g. In zone for next board"></div></div></div><label class="nf"><input type="checkbox" id="nf-promo" data-nf="promo">Couldn’t find it</label></div><div class="item" id="row-ret"><div class="head"><span class="num" aria-hidden="true">6</span><div><div class="q">Retirement plan</div><div class="why">Needed for the money side of each option.</div></div></div><div class="where"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Where to look: <a href="https://mypay.dfas.mil" target="_blank" rel="noopener noreferrer">myPay</a> pay statement</span></div><div class="ans">Your answer</div><div class="flds one"><div class="fld"><label class="lbl" for="f-ret">Plan</label><select id="f-ret" data-k="ret"><option value="">Choose one</option><option value="Blended Retirement System">Blended Retirement System</option><option value="Legacy (High-3)">Legacy (High-3)</option><option value="Not sure">Not sure</option></select></div></div><label class="nf"><input type="checkbox" id="nf-ret" data-nf="ret">Couldn’t find it</label></div><div class="item" id="row-pme"><div class="head"><span class="num" aria-hidden="true">7</span><div><div class="q">Required military education (PME)</div><div class="why">Unfinished courses are a common promotion blocker.</div></div></div><div class="where"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Where to look: <a href="https://www.marinenet.usmc.mil" target="_blank" rel="noopener noreferrer">MarineNet</a> / <a href="https://www.mol.usmc.mil" target="_blank" rel="noopener noreferrer">MOL</a></span></div><div class="ans">Your answer</div><div class="flds"><div class="fld"><label class="lbl" for="f-pmeDone">Completed</label><textarea id="f-pmeDone" data-k="pmeDone" placeholder="Courses finished"></textarea></div><div class="fld"><label class="lbl" for="f-pmeNeed">Still needed</label><textarea id="f-pmeNeed" data-k="pmeNeed" placeholder="Courses still required for your next rank"></textarea></div></div><label class="nf"><input type="checkbox" id="nf-pme" data-nf="pme">Couldn’t find it</label></div><div class="item" id="row-fitreps"><div class="head"><span class="num" aria-hidden="true">8</span><div><div class="q">Performance reviews (fitness reports)</div><div class="why">Boards look at these. Gaps can be fixed if caught early.</div></div></div><div class="where"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Where to look: Personnel record via <a href="https://www.mol.usmc.mil" target="_blank" rel="noopener noreferrer">MOL</a></span></div><div class="ans">Your answer</div><div class="flds"><div class="fld"><label class="lbl" for="f-fitOn">How many are on file</label><div class="box"><input type="text" inputmode="numeric" id="f-fitOn" data-k="fitOn" placeholder="e.g. 4"></div></div><div class="fld"><label class="lbl" for="f-fitGaps">Gaps or problems you noticed</label><textarea id="f-fitGaps" data-k="fitGaps" placeholder="e.g. Missing report from last unit"></textarea></div></div><label class="nf"><input type="checkbox" id="nf-fitreps" data-nf="fitreps">Couldn’t find it</label></div><div class="item wide" id="row-tmep"><div class="head"><span class="num" aria-hidden="true">9</span><div><div class="q">Assignment options</div><div class="why">Knowing what’s open helps you compare paths before the conversation.</div></div></div><div class="where"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Where to look: Ask your career planner or monitor which assignment tool enlisted Marines use now. TMEP, the Corps’ assignment tool, is listed for officers, and a replacement was being chosen in late 2025.</span></div><div class="ans">Your answer</div><div class="flds one"><div class="fld"><label class="lbl" for="f-tmep">What you saw</label><textarea id="f-tmep" data-k="tmep" placeholder="Type here…"></textarea></div></div><label class="nf"><input type="checkbox" id="nf-tmep" data-nf="tmep">Couldn’t find it</label></div><div class="item wide" id="row-notes"><div class="head"><span class="num" aria-hidden="true">10</span><div><div class="q">Anything else, or anything that was confusing</div><div class="why">Hard-to-find information is a useful finding.</div></div></div><div class="ans">Your answer</div><div class="flds one"><div class="fld"><label class="lbl" for="f-notes">Notes</label><textarea id="f-notes" data-k="notes" placeholder="Type here…"></textarea></div></div></div></form>
+
+    <p class="nojs"><strong>Buttons not showing?</strong> This view isn't running the page's code. Open the link in a web browser such as Safari or Chrome to save answers and copy your summary.</p>
+    <div class="actions">
+      <button type="button" id="copy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy summary</button>
+      <button type="button" class="ghost" id="show">Show summary</button>
+      <button type="button" class="ghost" id="clear">Clear my answers</button>
+      <button type="button" class="ghost" id="how" aria-expanded="false" aria-controls="usage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>How your numbers are used</button>
+      <span id="msg" role="status"></span>
+    </div>
+    <div class="confirm" id="confirm">
+      <span><strong>Erase all your answers?</strong> This removes everything you’ve entered on this device and can’t be undone. If you might need them, use Copy summary first.</span>
+      <button type="button" id="yes">Yes, erase my answers</button>
+      <button type="button" class="ghost" id="no">Keep my answers</button>
+    </div>
+    <pre id="out" hidden></pre>
+    <div class="usage" id="usage">
+      <h2>How your numbers are used</h2>
+      <p><strong>What they're for.</strong> Your numbers help map the career paths that fit you, and the steps to get there:</p>
+      <ul>
+        <li><strong>Test scores</strong> show which jobs you could switch into.</li>
+        <li><strong>Contract end date</strong> sets your timeline, counted back from that date.</li>
+        <li><strong>Years of service, rank and promotion standing</strong> show where you stand for promotion.</li>
+        <li><strong>Education and performance reviews</strong> point out gaps worth closing early.</li>
+        <li><strong>Retirement plan</strong> lets us compare the money side of each option.</li>
+      </ul>
+      <p><strong>Who sees them.</strong> Nobody, unless you choose to send your summary. This page doesn't save anything outside your own device.</p>
+      <p><strong>If you send your summary,</strong> it's used only to prepare your career planning conversation and to improve this worksheet. It isn't shared with your command or anyone else, and it isn't an official record.</p>
+      <p style="margin:0"><strong>What this isn't.</strong> It's not a decision or official advice. Your career planner has the final word on eligibility and deadlines.</p>
+    </div>
+
+    <h2 style="margin-top:36px">Tips</h2>
+    <div class="tips">
+      <div class="sites"><strong>Sites you'll use</strong> (free and official; each needs your own login, and this page sends nothing to them)
+        <ul>
+          <li><a href="https://www.mol.usmc.mil" target="_blank" rel="noopener noreferrer">Marine Online (MOL)</a>: scores, dates, rank, record</li>
+          <li><a href="https://www.marinenet.usmc.mil" target="_blank" rel="noopener noreferrer">MarineNet</a>: courses and PME<span class="src">On a personal computer, Chrome may show a security warning for this site. If it does, use a government computer or ask your admin section.</span></li>
+          <li><a href="https://mypay.dfas.mil" target="_blank" rel="noopener noreferrer">myPay</a>: pay statement and service start date</li>
+          <li>TMEP: listed for officers, and a replacement was being chosen in late 2025. Ask your career planner or monitor which assignment tool enlisted Marines use now.<span class="src">Source: <a href="https://www.manpower.marines.mil/Divisions/Plans-and-Policies/Talent-Management/" target="_blank" rel="noopener noreferrer">Marine Corps Manpower, Talent Management page</a> (undated, likely late 2025), so details may have changed.</span></li>
+        </ul>
+      </div>
+      <div>Some sites may need your ID card reader on a work computer. Write the numbers down rather than emailing records to a personal account.</div>
+      <div>If you can't find something, your career planner can pull your record and check your eligibility.</div>
+      <div>Share what you find with your spouse. Family members generally can't log in to these sites.</div>
+    </div>
+  </div>
+</main>
+
+<footer class="band" style="padding-top:0">
+  <div class="wrap">
+    <p>An independent planning worksheet. Not affiliated with or endorsed by the U.S. Marine Corps or the Department of Defense. Which section of each site holds each item has not been confirmed, so you may need to look around or ask your admin section.</p>
+  </div>
+</footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+/*R*/
+const ICON = {
+  user:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  trend:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+  pin:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'
+};
+const RANKS = ['', 'Pvt (E-1)', 'PFC (E-2)', 'LCpl (E-3)', 'Cpl (E-4)', 'Sgt (E-5)', 'SSgt (E-6)', 'GySgt (E-7)', 'MSgt / 1stSgt (E-8)', 'MGySgt / SgtMaj (E-9)'];
+const items = [
+  {id:'scores', star:1, q:'ASVAB line scores', where:'Marine Online (MOL), basic record', why:'Decides which jobs you can switch into. GT is usually the key one.', scores:1},
+  {id:'eas', star:1, q:'Contract end date', where:'MOL', why:'Sets the timeline for the whole plan.', calc:'eas',
+    fields:[{k:'eas', type:'date', label:'End of current contract (EAS)'}]},
+  {id:'service', star:1, q:'Service dates', where:'Service start: the pay entry base date (PEBD) on your myPay pay statement, or your enlistment date. Date of rank: MOL', why:'Exact dates give a true count of years served and time in rank. The page does the math.', calc:'service',
+    fields:[{k:'pebd', type:'date', label:'Service start date'}, {k:'dor', type:'date', label:'Date of current rank'}]},
+  {id:'rank', q:'Current rank and job', where:'MOL', why:'The starting point for every path.',
+    fields:[{k:'rank', type:'select', label:'Rank', opts:RANKS}, {k:'mos', type:'text', label:'Job (MOS)', ph:'e.g. 0911', icon:'user'}]},
+  {id:'promo', q:'Promotion standing', where:'MOL shows a score, but the official one is in MCTFS: confirm it with your admin section or career planner', why:'Shows where you stand against the cutoff. Fill in whichever applies to you.',
+    fields:[{k:'jepes', type:'text', num:1, label:'JEPES score (promotion to Cpl or Sgt)', ph:'Score', icon:'trend'}, {k:'board', type:'text', label:'Board eligibility (promotion to SSgt and above)', ph:'e.g. In zone for next board'}]},
+  {id:'ret', q:'Retirement plan', where:'myPay pay statement', why:'Needed for the money side of each option.',
+    fields:[{k:'ret', type:'select', label:'Plan', opts:['', 'Blended Retirement System', 'Legacy (High-3)', 'Not sure']}]},
+  {id:'pme', q:'Required military education (PME)', where:'MarineNet / MOL', why:'Unfinished courses are a common promotion blocker.',
+    fields:[{k:'pmeDone', type:'area', label:'Completed', ph:'Courses finished'}, {k:'pmeNeed', type:'area', label:'Still needed', ph:'Courses still required for your next rank'}]},
+  {id:'fitreps', q:'Performance reviews (fitness reports)', where:'Personnel record via MOL', why:'Boards look at these. Gaps can be fixed if caught early.',
+    fields:[{k:'fitOn', type:'text', num:1, label:'How many are on file', ph:'e.g. 4'}, {k:'fitGaps', type:'area', label:'Gaps or problems you noticed', ph:'e.g. Missing report from last unit'}]},
+  {id:'tmep', q:'Assignment options', where:'Ask your career planner or monitor which assignment tool enlisted Marines use now. TMEP, the Corps\u2019 assignment tool, is listed for officers, and a replacement was being chosen in late 2025.', why:'Knowing what\u2019s open helps you compare paths before the conversation.', wide:1,
+    fields:[{k:'tmep', type:'area', label:'What you saw', ph:'Type here…'}]},
+  {id:'notes', q:'Anything else, or anything that was confusing', why:'Hard-to-find information is a useful finding.', wide:1,
+    fields:[{k:'notes', type:'area', label:'Notes', ph:'Type here…'}]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SITES = {'MOL':'https://www.mol.usmc.mil','MarineNet':'https://www.marinenet.usmc.mil','myPay':'https://mypay.dfas.mil'};
+const linkSites = t => esc(t).replace(/Marine Online \(MOL\)|MarineNet|myPay|MOL/g, m => {
+  const u = SITES[m.includes('MOL') ? 'MOL' : m];
+  return '<a href="' + u + '" target="_blank" rel="noopener noreferrer">' + m + '</a>';
+});
+
+function input(f) {
+  const id = 'f-' + f.k, a = ' id="' + id + '" data-k="' + f.k + '"';
+  let el;
+  if (f.type === 'date') el = '<input type="date"' + a + '>';
+  else if (f.type === 'area') el = '<textarea' + a + ' placeholder="' + esc(f.ph || '') + '"></textarea>';
+  else if (f.type === 'select') el = '<select' + a + '>' + f.opts.map(o => '<option value="' + esc(o) + '">' + esc(o || 'Choose one') + '</option>').join('') + '</select>';
+  else el = '<div class="box' + (f.icon ? ' ic' : '') + '">' + (f.icon ? ICON[f.icon] : '') + '<input type="text"' + (f.num ? ' inputmode="numeric"' : '') + a + ' placeholder="' + esc(f.ph || '') + '"></div>';
+  return '<div class="fld"><label class="lbl" for="' + id + '">' + esc(f.label) + '</label>' + el + '</div>';
+}
+function renderForm() {
+  return items.map((it, i) => {
+    const body = it.scores
+      ? '<div class="scores">' + ['GT','EL','MM','CL'].map(k => '<div><label class="lbl" for="scores-' + k.toLowerCase() + '">' + k + '</label><input type="number" inputmode="numeric" min="0" max="200" placeholder="–" id="scores-' + k.toLowerCase() + '" data-k="scores.' + k + '"></div>').join('') + '</div>'
+      : it.fields.map(input).join('');
+    const nf = it.id === 'notes' ? '' : '<label class="nf"><input type="checkbox" id="nf-' + it.id + '" data-nf="' + it.id + '">Couldn’t find it</label>';
+    return '<div class="item' + (it.wide ? ' wide' : '') + '" id="row-' + it.id + '"><div class="head"><span class="num" aria-hidden="true">' + (i + 1) + '</span><div><div class="q">' + esc(it.q) + (it.star ? '<span class="star">★ Key</span>' : '') + '</div>' +
+      '<div class="why">' + esc(it.why) + '</div></div></div>' +
+      (it.where ? '<div class="where">' + ICON.pin + '<span>Where to look: ' + linkSites(it.where) + '</span></div>' : '') +
+      '<div class="ans">Your answer</div><div class="flds' + (it.fields && it.fields.length > 1 && !it.wide ? '' : ' one') + '">' + body + '</div>' +
+      (it.calc ? '<div class="calc" id="calc-' + it.id + '"></div>' : '') + nf + '</div>';
+  }).join('');
+}
+/*/R*/
+const KEY = 'career-numbers-v1';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+
+// Carry over answers saved by the earlier one-box version of the page.
+(() => {
+  const old = [];
+  if (typeof state.yos === 'string' && state.yos) old.push('Years of service / time in rank: ' + state.yos);
+  if (state.rank && !RANKS.includes(state.rank)) { if (!state.mos) state.mos = state.rank; else old.push('Rank and job: ' + state.rank); state.rank = ''; }
+  if (state.promo) { if (!state.board) state.board = state.promo; }
+  if (state.pme) { if (!state.pmeDone) state.pmeDone = state.pme; }
+  if (state.fitreps) { if (!state.fitGaps) state.fitGaps = state.fitreps; }
+  if (state['nf.yos']) state['nf.service'] = true;
+  if (old.length) state.notes = old.join('\n') + (state.notes ? '\n' + state.notes : '');
+  ['yos', 'promo', 'pme', 'fitreps', 'nf.yos'].forEach(k => delete state[k]);
+})();
+
+const form = document.getElementById('f');
+if (!form.children.length) form.innerHTML = renderForm();
+form.querySelectorAll('[data-k]').forEach(el => {
+  const [a, b] = el.dataset.k.split('.');
+  el.value = b ? ((state[a] || {})[b] || '') : (state[a] || '');
+});
+form.querySelectorAll('[data-nf]').forEach(el => { el.checked = !!state['nf.' + el.dataset.nf]; });
+
+function parseDate(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+function months(from, to) { let n = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth()); if (to.getDate() < from.getDate()) n--; return n; }
+function span(n) { const y = Math.floor(n / 12), m = n % 12; return (y ? y + (y === 1 ? ' year' : ' years') : '') + (y && m ? ', ' : '') + (m || !y ? m + (m === 1 ? ' month' : ' months') : ''); }
+function calcText(id) {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  if (id === 'eas') {
+    const d = parseDate(state.eas); if (!d) return '';
+    const n = months(today, d);
+    return n >= 0 ? 'That’s ' + span(n) + ' from today.' : 'That date has passed. Check it again.';
+  }
+  if (id === 'service') {
+    const out = [], a = parseDate(state.pebd), b = parseDate(state.dor);
+    if (a) out.push(a > today ? 'Service start is in the future. Check the date.' : 'Years of service: ' + span(months(a, today)));
+    if (b) out.push(b > today ? 'Date of rank is in the future. Check the date.' : 'Time in current rank: ' + span(months(b, today)));
+    return out.join(' · ');
+  }
+  return '';
+}
+function filled(it) {
+  if (it.scores) return !!state.scores && Object.values(state.scores).some(x => x !== '');
+  return it.fields.some(f => !!state[f.k]);
+}
+function answered(it) { return !!state['nf.' + it.id] || filled(it); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function refresh() {
+  const counted = items.filter(i => i.id !== 'notes');
+  const n = counted.filter(answered).length;
+  document.getElementById('count').textContent = n + ' of ' + counted.length + ' questions answered (notes are optional)';
+  document.getElementById('fill').style.width = (n / counted.length * 100) + '%';
+  items.forEach(it => {
+    document.getElementById('row-' + it.id).classList.toggle('done', it.id !== 'notes' && answered(it));
+    if (it.calc) document.getElementById('calc-' + it.id).textContent = calcText(it.calc);
+  });
+}
+save();
+
+form.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.nf) state['nf.' + t.dataset.nf] = t.checked;
+  else if (t.dataset.k) {
+    const [a, b] = t.dataset.k.split('.');
+    if (b) { state[a] = state[a] || {}; state[a][b] = t.value; } else state[a] = t.value;
+  }
+  save(); refresh();
+});
+
+function summary() {
+  const lines = ['My career numbers (' + new Date().toLocaleDateString() + ')'];
+  items.forEach(it => {
+    if (!answered(it)) return;
+    if (!filled(it)) { lines.push('', it.q + ': Couldn’t find it'); return; }
+    lines.push('', it.q);
+    if (it.scores) {
+      const s = state.scores || {};
+      lines.push('  ' + ['GT','EL','MM','CL'].filter(k => s[k]).map(k => k + ' ' + s[k]).join(', '));
+    } else it.fields.forEach(f => { if (state[f.k]) lines.push('  ' + f.label + ': ' + state[f.k]); });
+    const c = it.calc && calcText(it.calc);
+    if (c) lines.push('  ' + c);
+  });
+  return lines.join('\n');
+}
+const msg = document.getElementById('msg'), out = document.getElementById('out');
+const empty = () => !items.some(answered);
+document.getElementById('copy').addEventListener('click', async () => {
+  if (empty()) { out.hidden = true; msg.className = 'warn'; msg.textContent = 'Nothing to copy yet. Fill in at least one answer or tick “Couldn’t find it” first.'; return; }
+  const text = summary(); msg.className = '';
+  try { await navigator.clipboard.writeText(text); msg.textContent = 'Copied. Paste it into a text or email.'; }
+  catch (e) { out.textContent = text; out.hidden = false; msg.textContent = 'Copy was blocked. Select the summary below and copy it.'; }
+});
+document.getElementById('show').addEventListener('click', () => {
+  if (empty()) { out.hidden = true; msg.className = 'warn'; msg.textContent = 'Nothing to show yet. Fill in at least one answer or tick “Couldn’t find it” first.'; return; }
+  out.textContent = summary(); out.hidden = !out.hidden; msg.className = ''; msg.textContent = '';
+});
+const conf = document.getElementById('confirm');
+document.getElementById('clear').addEventListener('click', () => {
+  if (empty()) { conf.classList.remove('on'); msg.className = 'warn'; msg.textContent = 'Nothing to clear. You haven\u2019t entered any answers yet.'; return; }
+  msg.className = ''; msg.textContent = ''; conf.classList.add('on');
+});
+document.getElementById('no').addEventListener('click', () => conf.classList.remove('on'));
+document.getElementById('yes').addEventListener('click', () => {
+  state = {}; save();
+  form.querySelectorAll('input,textarea').forEach(el => { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
+  form.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+  conf.classList.remove('on'); out.hidden = true; msg.className = ''; msg.textContent = 'Cleared.'; refresh();
+});
+const usage = document.getElementById('usage'), how = document.getElementById('how');
+function setUsage(open) { usage.hidden = !open; how.setAttribute('aria-expanded', String(open)); if (open) usage.scrollIntoView({block:'nearest'}); }
+usage.hidden = true;
+how.addEventListener('click', () => setUsage(usage.hidden));
+document.getElementById('howlink').addEventListener('click', e => { e.preventDefault(); setUsage(true); });
+refresh();
+}
+</script>
+</body>
+</html>
